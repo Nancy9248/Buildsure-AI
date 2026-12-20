@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Gemini-Vision%20AI-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Gemini Vision AI" />
 </p>
 
-> **Repository:** (https://github.com/Nancy9248/Buildsure-AI) 
+> **Repository:** https://github.com/Nancy9248/Buildsure-AI
 
 ---
 
