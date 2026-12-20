@@ -1,0 +1,11 @@
+venv
+.venv
+__pycache__
+*.pyc
+.env
+.env.txt
+*.zip
+buildsure.db
+generated_reports
+.git
+.streamlit/secrets.toml

@@ -1,0 +1,22 @@
+# One command to run BuildSure AI:   docker compose up --build
+# Open http://localhost:8501
+# Data and saved reports live in the "buildsure-data" volume, so they survive restarts.
+# Optional settings are read from your .env file (see .env.example); all can stay empty.
+services:
+  buildsure:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+      TEAMS_WEBHOOK_URL: ${TEAMS_WEBHOOK_URL:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      ALERT_EMAIL_TO: ${ALERT_EMAIL_TO:-}
+    volumes:
+      - buildsure-data:/data
+    restart: unless-stopped
+
+volumes:
+  buildsure-data:
