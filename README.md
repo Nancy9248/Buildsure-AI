@@ -1,119 +1,304 @@
-# BuildSure AI - Agentic Construction Risk Intelligence Platform
+# 🏗️ BuildSure AI — Agentic Construction Risk Intelligence Platform
 
-Infosys internship project. A team of specialist AI agents that find construction
-site risks and worker-safety problems before an accident happens.
+<p align="center">
+  <strong>A multi-agent AI platform that detects construction site hazards, monitors worker PPE safety, validates compliance rules, evaluates insurance exposure, and generates executive risk intelligence before accidents happen.</strong>
+</p>
 
-| Milestone | Agent | Status |
-|---|---|---|
-| 1 | Site Risk Agent: hazard detection, risk scoring, risk dashboard | Done |
-| 2 | Safety Agent: PPE detection, safety alerts, worker safety analytics, safety dashboard | Done |
-| 3 | Compliance Agent and Insurance Agent: regulatory validation, inspection tracking, insurance risk assessment, claim documentation, compliance reports | Done |
-| 4 | Reporting Agent, Risk Intelligence Engine, executive dashboards, agent orchestration, notifications and workflows, Docker deployment | Done |
+<p align="center">
+  <img src="https://img.shields.io/badge/Author-Tarushi%20Tapaswy-F97316?style=for-the-badge" alt="Author: Tarushi Tapaswy" />
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit" />
+  <img src="https://img.shields.io/badge/SQLite-Audit%20Log-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
+  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/Gemini-Vision%20AI-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Gemini Vision AI" />
+</p>
 
-## What it does
+> **Built by:** **Tarushi Tapaswy**  
+> **Repository:** [`Nancy9248/Buildsure-AI`](https://github.com/Nancy9248/Buildsure-AI) *(hosted under the `Nancy9248` account; sole author/developer: **Tarushi Tapaswy**)*
 
-**Milestone 1 - Site Risk Agent**
-- Reads site readings (simulated sensors) and flags unsafe conditions against safety rules.
-- Scores every hazard as probability x impact (1-25) and rolls it up to zone and site scores (0-100).
-- Dashboard tabs: Overview, Hazard Detection, Environmental Tracking, Site Activity.
-- Analyse Site Photo: a vision AI lists the hazards in an uploaded photo and they can be added to the risk score.
+---
 
-**Milestone 2 - Safety Agent**
-- PPE compliance detection: a vision AI checks each worker in a photo for hard hat, vest, gloves and boots. Items it cannot see are never counted as violations.
-- Every missing item becomes a PPE violation; four alert rules raise safety alerts (missing hard hat, repeat violator, low zone compliance, severe unsafe behaviour).
-- Worker safety analytics: worker risk leaderboard, repeat violators, unsafe behaviours, accident-prone zones.
-- Safety recommendations for the safety officer.
-- Dashboard tabs: Safety Analytics, PPE Photo Check.
+## 📑 Table of Contents
 
-**Milestone 3 - Compliance Agent and Insurance Agent**
-- Compliance Agent: checks 16 simplified construction safety rules in every zone (fall protection, equipment, electrical, environmental, PPE, worker behaviour), labels each check Compliant / At risk / Non-compliant, tracks required inspections (with a "Mark inspected" button) and scores the project 0-100.
-- Compliance report: PDF and CSV download with violations, at-risk items, inspection tracker and recommended actions.
-- Insurance Agent: evaluates incident severity, analyses claim risk (why a claim may be disputed), estimates exposure in rupees and produces an insurance risk score (0-100) from incident history, open site risk, worker safety and compliance gaps.
-- Claim documentation: one click prepares a claim pack (incident facts, evidence from BuildSure records, documents to attach) as a PDF.
-- Dashboard tabs: Compliance, Insurance. Sidebar buttons: Run Compliance Agent, Run Insurance Agent.
-- The rules are simplified for this project and follow the themes of Indian construction safety practice. They are not legal advice. Money figures and premium loading are simulated and illustrative.
+- [Overview](#-overview)
+- [System Architecture](#-system-architecture)
+- [Milestones & Agent Capabilities](#-milestones--agent-capabilities)
+- [Composite Risk Scoring Model](#-composite-risk-scoring-model)
+- [Dashboard Walkthrough (13 Tabs)](#-dashboard-walkthrough-13-tabs)
+- [Quick Start](#-quick-start)
+- [Optional Integrations (.env)](#-optional-integrations-env)
+- [Automated Verification](#-automated-verification)
+- [Project Structure](#-project-structure)
+- [Tech Stack](#-tech-stack)
+- [Security & Honest Scope](#-security--honest-scope)
+- [Author](#-author)
 
-**Milestone 4 - Reporting, Risk Intelligence, Orchestration and Deployment**
-- Agent orchestration: one button (**Run all agents**) or `python run_pipeline.py` runs Site Risk, Safety, Compliance, Insurance, the Risk Intelligence Engine, the Reporting Agent and the workflow module in dependency order. A failing stage is retried once and the stages that depend on it are skipped; the rest carry on. Every run is stored and audited.
-- Construction Risk Intelligence Engine: consolidates all agents into one project risk score (30% site hazards, 25% worker safety, 25% compliance, 20% incidents, plus up to 10 points when several agents flag the same zone), a zone-by-agent matrix, an incident likelihood index per zone for the next 7 days (rule-based, every reason shown, not a trained model), recurring risk patterns and prioritised operational recommendations with an owner and a deadline.
-- Reporting Agent: daily site report, executive risk summary, project health report, audit-ready documentation (with a SHA-256 fingerprint of the audit trail) and a portfolio summary. The daily report and executive summary are generated and saved as PDFs automatically on every pipeline run (`generated_reports` folder).
-- Executive dashboards: Executive tab (risk score, health, 7-day trend, likely hotspot, decisions for management, portfolio ranking, reports, pipeline status), Risk Intelligence tab, plus the existing Safety, Compliance and Insurance dashboards.
-- Notifications and workflows: High and Critical recommendations become mitigation workflows with a checklist, owner and deadline. Missed deadlines and severe incidents escalate up the chain (Safety Officer, Site Manager, Project Director, Managing Director). Alerts go to an in-app outbox; Slack, Teams and Email are sent for real when configured in `.env`; SMS is simulated (SMS gateways are paid).
-- Deployment: `Dockerfile` and `docker-compose.yml` (`docker compose up --build`), `run.bat` / `run.sh` one-command start, health check, persistent data volume, `.env.example`, `DEPLOYMENT.md`.
-- Quality check: `python test_platform.py` runs 11 automated checks on a throw-away database (pipeline success, no duplicates, planted patterns found, audit coverage, failure isolation, escalation, database integrity).
+---
 
-**Audit log (all milestones)**
-Every important action is recorded with a timestamp: agent runs, photo analyses, PPE photo scans, violations, alerts, compliance violations, inspections, claim assessments, claim documents, generated reports, risk scores, incident predictions, recurring patterns, workflows, escalations, notifications and orchestration runs. The Audit Log tab can export it as CSV. The seed scripts never wipe it.
+## 🎯 Overview
 
-## Setup (Windows, VS Code)
+Construction sites generate fragmented safety signals across environmental sensors, PPE checks, inspection logs, and incident reports. **BuildSure AI** unifies these streams under an orchestrated team of specialist agents backed by a single SQLite database and an immutable-style audit trail.
 
-1. Open a terminal inside the `buildsure-ai` folder.
-2. Create and fill the environment (first time only):
-   ```
-   python -m venv venv
-   venv\Scripts\python.exe -m pip install -r requirements.txt
-   ```
-3. Photo analysis needs a free Gemini API key. Create a file named `.env` (not `.env.txt`) in this folder:
-   ```
-   GEMINI_API_KEY=your-key-here
-   ```
-   Never share this file or put it on GitHub. Use public photos only: free-tier data may be used by Google.
-4. Create the simulated data (it can be re-run any time):
-   ```
-   venv\Scripts\python.exe seed_data.py
-   ```
-5. Start the dashboard:
-   ```
-   venv\Scripts\python.exe -m streamlit run app.py
-   ```
-   It opens at http://localhost:8501.
+Key highlights:
+- **Multi-agent orchestration** across 7 dependency-ordered stages with automatic retry and failure isolation.
+- **Vision-AI site analysis** using Google Gemini (free tier) for both hazard detection and PPE compliance checks from uploaded site photos.
+- **Explainable risk intelligence** combining four domain scores, multi-agent hotspot convergence, 7-day rule-based incident likelihood indices, and recurring pattern detection.
+- **Audit-ready reporting** with automatic PDF generation (daily, executive, health, portfolio, and compliance/claim packs) stamped with a **SHA-256 fingerprint** of the audit log.
+- **Actionable workflows & alerting** with mitigation checklists, deadline escalation up the management chain, and optional Slack, Teams, and SMTP email delivery.
+- **Containerized deployment** via Docker Compose plus one-click startup scripts (`run.bat` / `run.sh`).
 
-Shortcut: `run.bat` (Windows) or `sh run.sh` (Mac/Linux) does steps 2, 4 and 5 for you. See `DEPLOYMENT.md` for Docker, real Slack/Email alerts and scheduled daily reports.
+---
 
-First thing to do in the dashboard: click **Run all agents** in the sidebar.
+## 🏛️ System Architecture
 
-Optional text reports in the terminal: `python site_risk_agent.py`, `python safety_agent.py`, `python compliance_agent.py` and `python insurance_agent.py`.
+The `Orchestrator` executes stages in strict dependency order. If a stage fails, it is retried once; downstream dependents are skipped safely while independent branches continue running.
 
-## Project files
+```mermaid
+flowchart TD
+    S1["Site Risk Agent<br/>(Hazards & Zone Scoring)"]
+    S2["Safety Agent<br/>(PPE, Behaviour & Alerts)"]
+    S3["Compliance Agent<br/>(16 Rules & Inspections)"]
+    S4["Insurance Agent<br/>(Severity, Exposure & Claims)"]
+    S5["Risk Intelligence Engine<br/>(Composite Score, 7-Day Index & Patterns)"]
+    S6["Reporting Agent<br/>(PDFs, Executive & Audit Reports)"]
+    S7["Notifications & Workflows<br/>(Checklists, Escalation & Alerts)"]
+    DB[("SQLite Database<br/>+ Persistent Audit Log")]
+    UI["Streamlit Dashboard<br/>(13 Interactive Tabs)"]
 
-| File | Purpose |
+    S1 --> S5
+    S2 --> S4
+    S3 --> S4
+    S2 --> S5
+    S3 --> S5
+    S4 --> S5
+    S5 --> S6
+    S5 --> S7
+
+    S1 & S2 & S3 & S4 & S5 & S6 & S7 <--> DB
+    DB --> UI
+```
+
+---
+
+## 🚀 Milestones & Agent Capabilities
+
+| Milestone | Module / Agents | Key Outcomes | Status |
+|---|---|---|---|
+| **1** | **Site Risk Agent** | Sensor-rule hazard detection, `P × I` scoring, zone rollups, vision-AI site photo hazard analysis | ✅ Done |
+| **2** | **Safety Agent** | Vision-AI PPE compliance check (hard hat, vest, gloves, boots), 4 alert rules, worker risk leaderboard | ✅ Done |
+| **3** | **Compliance & Insurance Agents** | 16 safety rules, inspection tracker, PDF/CSV compliance reports, claim risk analysis, exposure estimates, claim packs | ✅ Done |
+| **4** | **Intelligence, Reporting, Orchestration & Deployment** | 7-stage orchestrator, composite risk engine, automated PDF reporting, workflows & escalation, notifications, Docker, test suite | ✅ Done |
+
+### Detailed Feature Breakdown
+
+<details>
+<summary><strong>Milestone 1 — Site Risk Agent</strong></summary>
+
+- Evaluates simulated sensor observations against configurable safety thresholds to flag unsafe conditions.
+- Scores each hazard using **Probability × Impact (1–25)** and rolls up to zone and project scores (**0–100**).
+- **Analyse Site Photo:** Sends an uploaded image to Gemini Vision AI to identify visible hazards and optionally feed them into the live risk score.
+- Dashboard views: **Overview**, **Hazard Detection**, **Environmental Tracking**, **Site Activity**, **Analyse Site Photo**.
+</details>
+
+<details>
+<summary><strong>Milestone 2 — Safety Agent</strong></summary>
+
+- **PPE Photo Check:** Uses Gemini Vision AI to check each visible worker for hard hat, vest, gloves, and boots. Items occluded from view are explicitly marked unverified and never counted as violations.
+- Automatically converts missing PPE into violations and evaluates four alert rules: missing hard hat, repeat violator, low zone compliance, and severe unsafe behaviour.
+- Tracks worker risk leaderboards, repeat violators, unsafe behaviours, and accident-prone zones, paired with safety officer recommendations.
+- Dashboard views: **Safety Analytics**, **PPE Photo Check**.
+</details>
+
+<details>
+<summary><strong>Milestone 3 — Compliance & Insurance Agents</strong></summary>
+
+- **Compliance Agent:** Audits 16 simplified construction safety rules across fall protection, equipment, electrical, environmental, PPE, and worker behaviour; classifies checks as *Compliant*, *At risk*, or *Non-compliant*; tracks required inspections (with one-click **Mark inspected**); computes a 0–100 compliance score.
+- **Compliance Export:** Generates downloadable PDF and CSV compliance reports listing violations, at-risk items, inspection status, and recommended actions.
+- **Insurance Agent:** Assesses incident severity, evaluates claim dispute risk, estimates simulated financial exposure (in INR), and computes a 0–100 insurance risk score combining incident history, open site risk, worker safety, and compliance gaps.
+- **Claim Pack Generator:** One-click PDF claim documentation bundling incident facts, correlated BuildSure records, and required attachments.
+- *Disclaimer:* Rules reflect general Indian construction safety themes for educational/project demonstration and are not legal advice; financial figures and premium loadings are simulated.
+</details>
+
+<details>
+<summary><strong>Milestone 4 — Risk Intelligence, Reporting, Orchestration & Workflows</strong></summary>
+
+- **Agent Orchestrator (`orchestrator.py`):** One-click (**Run all agents**) or CLI (`python run_pipeline.py`) execution with dependency ordering, retry-on-failure, downstream skip isolation, and run persistence.
+- **Risk Intelligence Engine (`risk_engine.py`):** Consolidates all four domain agents into a single project score, builds a zone-by-agent matrix, computes a transparent 7-day incident likelihood index per zone, surfaces recurring risk patterns, and assigns prioritized recommendations with owners and deadlines.
+- **Reporting Agent (`reporting_agent.py`):** Produces daily site reports, executive risk summaries, project health reports, portfolio summaries, and audit-ready documentation with a **SHA-256 hash** of the audit trail. Daily and executive PDFs are saved automatically on each pipeline run.
+- **Notifications & Workflows (`notifications.py`):** Promotes *High* and *Critical* recommendations into tracked mitigation workflows with checklists, owners, and deadlines. Missed deadlines and severe incidents escalate across *Safety Officer → Site Manager → Project Director → Managing Director*.
+- **Deployment & Testing:** Includes `Dockerfile`, `docker-compose.yml`, `entrypoint.sh`, health checks, persistent Docker volume, `run.bat`/`run.sh`, and `test_platform.py` (11 automated checks).
+</details>
+
+### Persistent Audit Log (All Milestones)
+Every significant action — agent runs, photo analyses, PPE scans, violations, alerts, compliance checks, inspections, claim assessments, claim packs, generated reports, risk scores, predictions, recurring patterns, workflows, escalations, notifications, and pipeline runs — is timestamped in `audit_log`. It survives reseeds and supports CSV export directly from the **Audit Log** tab.
+
+---
+
+## 📐 Composite Risk Scoring Model
+
+The Risk Intelligence Engine computes a unified project score (0–100) as a weighted combination of all four domain agents plus a convergence bonus when multiple agents simultaneously flag the same zone:
+
+| Component | Weight |
 |---|---|
-| `app.py` | The dashboard (all tabs) |
-| `database.py` | SQLite schema (follows the project brief) and migrations |
-| `seed_data.py` | Simulated site readings for 3 projects; also runs `seed_safety.py` |
-| `seed_safety.py` | Simulated workers, PPE scans and unsafe behaviours |
-| `site_risk_agent.py` | Milestone 1 agent |
-| `safety_agent.py` | Milestone 2 agent: violations, alerts, scoring, recommendations |
-| `safety_dashboard.py` | Safety Analytics and PPE Photo Check tabs |
-| `ppe_photo.py` | Vision-AI PPE check and saving of scans |
-| `photo_hazards.py` | Vision-AI hazard analysis (Milestone 1) and API key loading |
-| `compliance_agent.py` | Milestone 3 agent: rule checks, inspections, compliance score |
-| `insurance_agent.py` | Milestone 3 agent: incident severity, claim risk, exposure, insurance risk score |
-| `seed_m3.py` | Simulated inspections, incidents and insurance claims |
-| `compliance_dashboard.py` | Compliance tab |
-| `insurance_dashboard.py` | Insurance tab |
-| `reports.py` | PDF and text report builder (compliance report, insurance assessment, claim pack) |
-| `audit.py` | Audit log: writing entries, the Audit Log tab, CSV export |
-| `risk_engine.py` | Milestone 4: Risk Intelligence Engine (score, prediction, patterns, recommendations) |
-| `reporting_agent.py` | Milestone 4: Reporting Agent (daily, executive, health, audit and portfolio reports) |
-| `orchestrator.py` | Milestone 4: runs the agents in dependency order with retry and failure isolation |
-| `notifications.py` | Milestone 4: Notifier (In-app, Email, SMS, Slack, Teams) and WorkflowManager (mitigation workflows, escalation) |
-| `executive_dashboard.py` | Milestone 4: Executive, Risk Intelligence and Workflows tabs |
-| `config.py` | Reads optional settings (webhooks, email) from the environment and `.env` |
-| `seed_m4.py` | Simulated two-week risk-score history for the trend chart |
-| `run_pipeline.py` | Run the whole pipeline from the terminal (for scheduling) |
-| `test_platform.py` | Automated platform checks |
-| `Dockerfile`, `docker-compose.yml`, `entrypoint.sh`, `run.bat`, `run.sh`, `.env.example`, `DEPLOYMENT.md` | Deployment |
+| Site Hazards (`Site Risk Agent`) | **30%** |
+| Worker Safety (`Safety Agent`) | **25%** |
+| Regulatory Compliance (`Compliance Agent`) | **25%** |
+| Incidents & Exposure (`Insurance Agent`) | **20%** |
+| Multi-Agent Zone Convergence Bonus | **up to +10 pts** |
 
-## Honest scope
+All 7-day incident likelihood indicators are transparent, rule-based early-warning indices showing every contributing reason (not black-box ML predictions).
 
-- Sensor readings, PPE history, unsafe-behaviour records, inspections, incidents and insurance claims are simulated (no live cameras, sensors or insurer systems).
-- PPE detection from uploaded photos and photo hazard analysis use a real vision AI; scores from photos are AI estimates.
-- Video-based detection is future work.
-- Incident likelihood is a transparent rule-based early-warning index, not a trained machine-learning model.
-- SMS alerts are simulated. Slack, Teams and Email are real only when you configure them. The Docker setup has been written to follow standard practice but was not built inside the development sandbox; use `run.bat` if Docker is not installed.
-- SQLite is used locally; the tables are designed to port to PostgreSQL.
+---
 
-## Tech stack (all free)
+## 🖥️ Dashboard Walkthrough (13 Tabs)
 
-Python, SQLite, Streamlit, Plotly, Pandas, Requests, fpdf2, Docker, Gemini API (free tier).
+| Category | Tabs |
+|---|---|
+| **Executive & Intelligence** | `🏢 Executive` · `🧠 Risk Intelligence` · `🔔 Workflows` |
+| **Site Risk (M1)** | `📊 Overview` · `🚧 Hazard Detection` · `🌦️ Environmental Tracking` · `📡 Site Activity` · `📷 Analyse Site Photo` |
+| **Worker Safety (M2)** | `🦺 Safety Analytics` · `🪖 PPE Photo Check` |
+| **Compliance & Insurance (M3)** | `📜 Compliance` · `🛡️ Insurance` |
+| **Governance** | `🧾 Audit Log` |
+
+---
+
+## ⚡ Quick Start
+
+### Option 1 — One-Command Launch (No Docker)
+- **Windows:** Double-click `run.bat` (or run `.\run.bat` in PowerShell/CMD).
+- **macOS / Linux:** Run `sh run.sh`.
+
+These scripts create a virtual environment, install dependencies, seed simulated data on first run, execute the pipeline, and launch the dashboard at **http://localhost:8501**.
+
+### Option 2 — Manual Setup (Windows PowerShell)
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe seed_data.py
+.\venv\Scripts\python.exe -m streamlit run app.py
+```
+
+### Option 3 — Docker Compose
+```bash
+docker compose up --build
+```
+Then open **http://localhost:8501**. Data and generated PDFs persist in the `buildsure-data` Docker volume, with an active health check at `/_stcore/health`.
+
+> **First step in the UI:** Click **🚀 Run all agents** in the sidebar to populate all dashboards, workflows, and reports.
+
+See [`DEPLOYMENT.md`](DEPLOYMENT.md) for scheduled daily pipeline runs (Windows Task Scheduler / cron) and production notes.
+
+---
+
+## ⚙️ Optional Integrations (`.env`)
+
+Copy `.env.example` to `.env` and fill in only the features you want to enable. **Never commit `.env` to Git.**
+
+| Variable | Purpose |
+|---|---|
+| `GEMINI_API_KEY` | Enables Gemini Vision AI for **Analyse Site Photo** and **PPE Photo Check** |
+| `SLACK_WEBHOOK_URL` | Enables live Slack incoming webhook alerts |
+| `TEAMS_WEBHOOK_URL` | Enables live Microsoft Teams webhook alerts |
+| `SMTP_USER`, `SMTP_PASSWORD`, `ALERT_EMAIL_TO` | Enables live email alerts (use a Gmail **App Password**, not your login password) |
+| `BUILDSURE_DB` | Custom SQLite database path *(Docker uses `/data/buildsure.db`)* |
+| `BUILDSURE_REPORT_DIR` | Custom output directory for auto-generated PDF reports |
+
+Without external credentials configured, alerts are safely logged in the in-app outbox as `Simulated`. SMS is always simulated.
+
+---
+
+## ✅ Automated Verification
+
+Run the self-contained test suite (builds a temporary database so your local data is untouched):
+
+```powershell
+python test_platform.py
+```
+
+It runs **11 checks** covering:
+1. Full pipeline completion across all stages (`ok`)
+2. Idempotency (repeat runs create no duplicate rows)
+3. Planted trouble zones ranked highest by the prediction engine
+4. Every workflow recorded in the audit log
+5. Every notification recorded in the audit log
+6. Automatic generation of daily & executive PDF reports (`>= 6` files across 3 projects)
+7. Safe isolation (no live external alerts dispatched during tests)
+8. Failure isolation (failed stage skips dependents without crashing independent branches)
+9. Automatic deadline escalation to senior roles
+10. Foreign-key database integrity (no broken links)
+11. Audit log persistence across reseeds
+
+---
+
+## 📂 Project Structure
+
+| File / Folder | Purpose |
+|---|---|
+| `app.py` | Main Streamlit dashboard, sidebar controls, and all 13 tabs |
+| `database.py` | SQLite schema, foreign-key integrity, and migrations |
+| `orchestrator.py` | 7-stage dependency-ordered pipeline with retry & failure isolation |
+| `risk_engine.py` | Composite scoring, 7-day likelihood index, recurring patterns, recommendations |
+| `reporting_agent.py` | Daily, executive, health, portfolio, and SHA-256 audit-ready PDF reports |
+| `notifications.py` | `Notifier` (In-app, Email, SMS, Slack, Teams) & `WorkflowManager` (escalation) |
+| `executive_dashboard.py` | Executive, Risk Intelligence, and Workflows tabs |
+| `site_risk_agent.py` | Milestone 1: hazard detection and site/zone risk scoring |
+| `photo_hazards.py` | Milestone 1: Gemini Vision AI site hazard analysis & API key loader |
+| `safety_agent.py` | Milestone 2: PPE violations, alert rules, worker risk analytics |
+| `safety_dashboard.py` | Milestone 2: Safety Analytics and PPE Photo Check tabs |
+| `ppe_photo.py` | Milestone 2: Gemini Vision AI PPE compliance scanner |
+| `compliance_agent.py` | Milestone 3: 16 safety rule checks, inspections, compliance scoring |
+| `compliance_dashboard.py` | Milestone 3: Compliance tab |
+| `insurance_agent.py` | Milestone 3: incident severity, claim dispute risk, exposure estimates |
+| `insurance_dashboard.py` | Milestone 3: Insurance tab |
+| `reports.py` | PDF and text builders for compliance reports and claim packs |
+| `audit.py` | Audit logging helpers, Audit Log tab, and CSV export |
+| `config.py` | Environment / `.env` loader for optional alert integrations |
+| `seed_data.py`, `seed_safety.py`, `seed_m3.py`, `seed_m4.py` | Simulated datasets for 3 construction projects |
+| `run_pipeline.py` | CLI entry point for automated/scheduled pipeline execution |
+| `test_platform.py`, `test_vision.py` | 11 automated platform checks & standalone Gemini Vision test script |
+| `site1.jpg`, `site2.jpg`, `site3.jpg` | Sample construction site photos for vision testing |
+| `.streamlit/config.toml` | Custom dark UI theme configuration |
+| `Dockerfile`, `docker-compose.yml`, `entrypoint.sh` | Containerized deployment setup |
+| `run.bat`, `run.sh` | One-command local startup scripts |
+| `.env.example`, `.gitignore`, `.dockerignore` | Safe config template and secret/artifact exclusions |
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| **Language & Data** | Python, SQLite, Pandas |
+| **Frontend & Visualization** | Streamlit, Plotly |
+| **AI / Vision** | Google Gemini Vision API (`gemini-2.5-flash`, free tier) |
+| **Reporting** | `fpdf2` (PDF generation), SHA-256 audit fingerprinting |
+| **Alerts & HTTP** | Requests, `smtplib` (Slack, Teams, Email) |
+| **Deployment** | Docker, Docker Compose, Shell / Batch automation |
+
+---
+
+## 🔒 Security & Honest Scope
+
+### Security Practices
+- Actual secrets (`.env`, `.streamlit/secrets.toml`), local databases (`buildsure.db`), virtual environments (`venv/`), caches (`__pycache__/`), and generated PDFs (`generated_reports/`) are **strictly excluded via `.gitignore` and `.dockerignore`**.
+- Only the blank `.env.example` template is tracked in version control.
+- Use public/non-confidential site photos when testing with free-tier Vision AI APIs.
+
+### Honest Scope & Limitations
+- Sensor readings, PPE history, unsafe-behaviour logs, inspections, incidents, and insurance claims are **simulated** (no live IoT sensors, CCTV feeds, or insurer APIs).
+- Site hazard and PPE photo analyses use real Vision AI; outputs are AI estimates requiring human review.
+- The 7-day incident likelihood index is a **rule-based early-warning indicator**, not a trained ML model.
+- Video-stream analysis is planned future work.
+- SMS delivery is simulated; Slack, Teams, and Email are live only when credentials are configured.
+- SQLite is used for local single-team deployment; schema is structured for straightforward migration to PostgreSQL.
+- The dashboard does not include authentication — deploy behind a reverse proxy or VPN before exposing it on a shared network.
+
+---
+
+## 👩 Author
+
+**Tarushi Tapaswy**  
+- Developer & Author of **BuildSure AI**  
+- Published via GitHub account [`Nancy9248`](https://github.com/Nancy9248/Buildsure-AI)
+
+*If you found this project useful or well-structured, feel free to star the repository!*

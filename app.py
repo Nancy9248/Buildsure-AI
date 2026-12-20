@@ -220,6 +220,7 @@ with st.sidebar:
     st.caption("Milestone 3 · Compliance and Insurance Agents")
     st.caption("Milestone 4 · Reporting Agent, Risk Intelligence Engine, orchestration and workflows")
     st.caption("Sensor, PPE, behaviour, inspection and incident records are simulated; photos are analysed by a vision AI.")
+    st.caption("Built by **Tarushi Tapaswy**")
 
 # ---------------------------------------------------------------------------
 # Load data for the selected project
