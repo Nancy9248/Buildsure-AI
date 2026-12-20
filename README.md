@@ -10,6 +10,7 @@
   <img src="https://img.shields.io/badge/SQLite-Audit%20Log-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
   <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
   <img src="https://img.shields.io/badge/Gemini-Vision%20AI-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Gemini Vision AI" />
+  <img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge" alt="License: MIT" />
 </p>
 
 > **Repository:** https://github.com/Nancy9248/Buildsure-AI
@@ -29,6 +30,7 @@
 - [Project Structure](#-project-structure)
 - [Tech Stack](#-tech-stack)
 - [Security & Honest Scope](#-security--honest-scope)
+- [License](#-license)
 - [Author](#-author)
 
 ---
@@ -290,6 +292,36 @@ It runs **11 checks** covering:
 - SMS delivery is simulated; Slack, Teams, and Email are live only when credentials are configured.
 - SQLite is used for local single-team deployment; schema is structured for straightforward migration to PostgreSQL.
 - The dashboard does not include authentication — deploy behind a reverse proxy or VPN before exposing it on a shared network.
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**.
+
+```text
+MIT License
+
+Copyright (c) 2026 Tarushi Tapaswy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ---
 
