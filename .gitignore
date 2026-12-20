@@ -1,0 +1,26 @@
+# Virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Secrets and local environment
+.env
+.env.txt
+.streamlit/secrets.toml
+
+# Local runtime data & generated artifacts
+buildsure.db
+*.db-journal
+*.db-wal
+*.db-shm
+generated_reports/
+
+# Archives & OS files
+*.zip
+.DS_Store
+Thumbs.db
