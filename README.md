@@ -5,7 +5,6 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Author-Tarushi%20Tapaswy-F97316?style=for-the-badge" alt="Author: Tarushi Tapaswy" />
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit" />
   <img src="https://img.shields.io/badge/SQLite-Audit%20Log-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
@@ -13,8 +12,7 @@
   <img src="https://img.shields.io/badge/Gemini-Vision%20AI-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Gemini Vision AI" />
 </p>
 
-> **Built by:** **Tarushi Tapaswy**  
-> **Repository:** [`Nancy9248/Buildsure-AI`](https://github.com/Nancy9248/Buildsure-AI) *(hosted under the `Nancy9248` account; sole author/developer: **Tarushi Tapaswy**)*
+> **Repository:** (https://github.com/Nancy9248/Buildsure-AI) 
 
 ---
 
@@ -299,6 +297,4 @@ It runs **11 checks** covering:
 
 **Tarushi Tapaswy**  
 - Developer & Author of **BuildSure AI**  
-- Published via GitHub account [`Nancy9248`](https://github.com/Nancy9248/Buildsure-AI)
 
-*If you found this project useful or well-structured, feel free to star the repository!*
